@@ -22,6 +22,13 @@ def 𝒥' {α} {u v : α} (p : u ≡ v) (𝒞 : {x y : α} → x ≡ y → Type 
     (c : {x : α} → 𝒞 (.refl x)) : 𝒞 p :=
   𝒥 p (𝒞 := 𝒞 (x := u)) (c := c (x := u))
 
+/-- The `𝓙` rule describing the elimination rule for the identification type.
+    This version is derived from the `𝒥'` rule. -/
+def 𝓙 {α} : {u v : α} → (p : u ≡ v) →
+    (𝒞 : {x : α} → u ≡ x → Type _) → (c : 𝒞 (.refl u)) → 𝒞 p :=
+  𝒥' (𝒞 := fun {a b} q ↦ (𝓒 : {x : α} → a ≡ x → Type _) → (𝓬 : 𝓒 (.refl a)) → 𝓒 q)
+  (c := fun {a} 𝓒 𝓬 ↦ 𝓬)
+
 /-- Transport in a type family along an identification. -/
 def transport {α} (β : α → Type _) : {u v : α} → (p : u ≡ v) → β u → β v :=
   𝒥 (𝒞 := fun {u} _ ↦ β u)
