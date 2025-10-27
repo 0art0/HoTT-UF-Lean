@@ -1,0 +1,10 @@
+name = "HoTT-UF-Lean"
+version = "0.1.0"
+defaultTargets = ["hott-uf-lean"]
+
+[[lean_lib]]
+name = "HoTTUFLean"
+
+[[lean_exe]]
+name = "hott-uf-lean"
+root = "Main"
