@@ -18,9 +18,9 @@ def 𝒥 {α} : {u v : α} → (p : u ≡ v) →
  | _, _, .refl u, 𝒞, c => c
 
 /-- The unbiased elimination rule for identification types. -/
-def 𝒥' {α} : {u v : α} → (p : u ≡ v) →
-    (𝒞 : {x y : α} → x ≡ y → Type _) → (c : {x : α} → 𝒞 (.refl x)) → 𝒞 p
-  | _, _, .refl u, 𝒞, c => c
+def 𝒥' {α} {u v : α} (p : u ≡ v) (𝒞 : {x y : α} → x ≡ y → Type _)
+    (c : {x : α} → 𝒞 (.refl x)) : 𝒞 p :=
+  𝒥 p (𝒞 := 𝒞 (x := u)) (c := c (x := u))
 
 /-- Transport in a type family along an identification. -/
 def transport {α} (β : α → Type _) : {u v : α} → (p : u ≡ v) → β u → β v :=
@@ -48,10 +48,13 @@ def paste {α} {u v w : α} (p : u ≡ v) (q : v ≡ w) : u ≡ w :=
 infix:100 " ⋆ " => paste
 
 /-- Pasting is associative. -/
-def pasteAssoc {α} {u v w x : α} (p : u ≡ v) (q : v ≡ w) (r : w ≡ x) : (p ⋆ q) ⋆ r ≡ p ⋆ (q ⋆ r) := sorry
+def pasteAssoc {α} {u v w x : α} (p : u ≡ v) (q : v ≡ w) (r : w ≡ x) : (p ⋆ q) ⋆ r ≡ p ⋆ (q ⋆ r) :=
+  𝒥 r (𝒞 := fun s ↦ (p ⋆ q) ⋆ s ≡ p ⋆ (q ⋆ s)) (c := .refl _)
 
 /-- An identification composed with its flipping is trivial. -/
-def pasteFlipTrivial {α} (x y : α) (p : x ≡ y) : p ⋆ p⁻¹ ≡ .refl x := sorry
+def pasteFlipTrivial {α} (x y : α) (p : x ≡ y) : p ⋆ p⁻¹ ≡ .refl x :=
+  𝒥 p (𝒞 := fun q ↦ q ⋆ q⁻¹ ≡ .refl x) (c := .refl _)
 
 /-- An identification pasted onto its flipping is trivial. -/
-def pasteFlipTrivial' {α} (x y : α) (p : x ≡ y) : p⁻¹ ⋆ p ≡ .refl y := sorry
+def pasteFlipTrivial' {α} (x y : α) (p : x ≡ y) : p⁻¹ ⋆ p ≡ .refl y :=
+  𝒥 p (𝒞 := fun {z} q ↦ q⁻¹ ⋆ q ≡ .refl z) (c := .refl _)
