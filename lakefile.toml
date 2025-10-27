@@ -8,3 +8,11 @@ name = "HoTTUFLean"
 [[lean_exe]]
 name = "hott-uf-lean"
 root = "Main"
+
+[[require]]
+name = "Canonical"
+scope = "chasenorman"
+
+[[require]]
+name = "lean4lean"
+git = "https://github.com/digama0/lean4lean"
